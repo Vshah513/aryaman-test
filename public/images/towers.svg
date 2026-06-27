@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b2a3f"/>
+      <stop offset="0.55" stop-color="#5a6473"/>
+      <stop offset="1" stop-color="#c9b08a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="880" cy="300" r="120" fill="#f6e3c0" opacity="0.85"/>
+  <rect y="640" width="1200" height="160" fill="#2b2018" opacity="0.85"/>
+  <g stroke="#13161c" stroke-width="5" opacity="0.92">
+    <!-- tower 1 -->
+    <path d="M180 660V250M120 660L180 250L240 660M120 660H240M140 520H220M150 430H210M160 350H200"/>
+    <path d="M120 320H240M110 380H250"/>
+    <!-- tower 2 -->
+    <path d="M520 660V300M470 660L520 300L570 660M470 660H570M485 540H555M495 460H545M505 390H535"/>
+    <path d="M470 360H570"/>
+    <!-- tower 3 -->
+    <path d="M980 660V340M940 660L980 340L1020 660M940 660H1020M952 560H1008M960 490H1000"/>
+    <path d="M940 410H1020"/>
+  </g>
+  <g stroke="#13161c" stroke-width="2" opacity="0.6">
+    <path d="M120 330C400 360 240 360 470 370"/>
+    <path d="M240 330C520 360 360 360 570 370"/>
+    <path d="M470 360C720 380 760 390 940 420"/>
+    <path d="M570 360C820 380 840 390 1020 420"/>
+  </g>
+</svg>
