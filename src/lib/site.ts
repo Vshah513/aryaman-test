@@ -43,19 +43,54 @@ export const nav: NavItem[] = [
 ];
 
 /**
- * EPC verticals. NOTE: the live site shows 6; the footer implies Civil &
- * Industrial and Oil & Gas too. Listing all 8 here pending client confirmation
- * of the canonical set (flagged in the plan).
+ * EPC verticals (all 8, confirmed for the home grid). Each carries a one-line
+ * blurb reused by the Phase 3 Services page. Blurbs are drafted capability
+ * statements from the brief — fact-check before launch. Footer reads only
+ * label/href, so the extra field is harmless there.
  */
-export const services: NavItem[] = [
-  { label: "Power (Transmission & Substations)", href: "/epc-services#power" },
-  { label: "Water & Wastewater Management", href: "/epc-services#water" },
-  { label: "Renewable Energy", href: "/epc-services#renewable" },
-  { label: "Railway Infrastructure", href: "/epc-services#railway" },
-  { label: "Smart Infrastructure", href: "/epc-services#smart" },
-  { label: "Civil & Industrial", href: "/epc-services#civil" },
-  { label: "Oil & Gas", href: "/epc-services#oil-gas" },
-  { label: "International EPC", href: "/epc-services#international" },
+export type Service = NavItem & { blurb: string };
+
+export const services: Service[] = [
+  {
+    label: "Power (Transmission & Substations)",
+    href: "/epc-services#power",
+    blurb: "HV transmission lines, substations, and electrical & telecom infrastructure.",
+  },
+  {
+    label: "Water & Wastewater Management",
+    href: "/epc-services#water",
+    blurb: "Water infrastructure engineered for access, quality, and efficiency.",
+  },
+  {
+    label: "Renewable Energy",
+    href: "/epc-services#renewable",
+    blurb: "Solar, hybrid, and emerging clean-power systems for decarbonized supply.",
+  },
+  {
+    label: "Railway Infrastructure",
+    href: "/epc-services#railway",
+    blurb: "Electrification and allied works to modernize India's rail network.",
+  },
+  {
+    label: "Smart Infrastructure",
+    href: "/epc-services#smart",
+    blurb: "Digital transformation of urban systems — surveillance, traffic, utilities.",
+  },
+  {
+    label: "Civil & Industrial",
+    href: "/epc-services#civil",
+    blurb: "Civil and industrial construction across the infrastructure spectrum.",
+  },
+  {
+    label: "Oil & Gas",
+    href: "/epc-services#oil-gas",
+    blurb: "Engineering and construction for oil & gas infrastructure.",
+  },
+  {
+    label: "International EPC",
+    href: "/epc-services#international",
+    blurb: "Delivery in emerging regions, tailored to local socio-economic context.",
+  },
 ];
 
 export const quickLinks: NavItem[] = [
