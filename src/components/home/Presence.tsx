@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { IndiaMap } from "@/components/shared/IndiaMap";
 import { indiaPath, presenceLocations } from "@/lib/content/home";
 
 /** Stylized (not-to-scale) India map + coordinate-pin markers, paired with a
@@ -17,30 +18,7 @@ export function Presence() {
 
         <div className="grid gap-12 md:grid-cols-2 md:items-center">
           <Reveal className="relative mx-auto w-full max-w-sm">
-            <svg
-              viewBox="0 0 360 440"
-              className="h-auto w-full"
-              role="img"
-              aria-label="Stylized map of India marking RenovaTerra's registered office in Kolkata and operational bases in Delhi, Mumbai, Hyderabad, and Chennai."
-            >
-              <path d={indiaPath} className="fill-white stroke-steel-strong" strokeWidth={1.5} />
-              {presenceLocations.map((loc) => {
-                const isHQ = loc.role === "Registered Office";
-                return (
-                  <g key={loc.city}>
-                    {isHQ && (
-                      <circle cx={loc.x} cy={loc.y} r={11} className="fill-none stroke-red" strokeWidth={1.25} />
-                    )}
-                    <circle
-                      cx={loc.x}
-                      cy={loc.y}
-                      r={isHQ ? 5 : 4}
-                      className={isHQ ? "fill-red" : "fill-ink"}
-                    />
-                  </g>
-                );
-              })}
-            </svg>
+            <IndiaMap locations={presenceLocations} path={indiaPath} />
           </Reveal>
 
           <Reveal>

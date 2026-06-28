@@ -7,7 +7,7 @@ import { Capabilities } from "@/components/home/Capabilities";
 import { ByTheNumbers } from "@/components/home/ByTheNumbers";
 import { Presence } from "@/components/home/Presence";
 import { Methodology } from "@/components/home/Methodology";
-import { DualCTA } from "@/components/home/DualCTA";
+import { DualCTA } from "@/components/shared/DualCTA";
 
 export default function Home() {
   return (

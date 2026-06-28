@@ -2,7 +2,8 @@ import { Button } from "@/components/ui/Button";
 import { BlueprintTexture } from "@/components/ui/BlueprintTexture";
 
 /** Two distinct paths — client and investor/partner — replacing the old
- *  repeated tagline band. Split panel: red-accented client / ink investor. */
+ *  repeated tagline band. Split panel: red-accented client / ink investor.
+ *  Shared across Home, About, and later pages. */
 export function DualCTA() {
   return (
     <section className="grid md:grid-cols-2">
