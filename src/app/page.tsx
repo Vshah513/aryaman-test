@@ -3,6 +3,7 @@ import { TrustStrip } from "@/components/home/TrustStrip";
 import { DualEngine } from "@/components/home/DualEngine";
 import { PedigreeStrip } from "@/components/home/PedigreeStrip";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
+import { ImageBand } from "@/components/home/ImageBand";
 import { Capabilities } from "@/components/home/Capabilities";
 import { ByTheNumbers } from "@/components/home/ByTheNumbers";
 import { Presence } from "@/components/home/Presence";
@@ -17,6 +18,7 @@ export default function Home() {
       <DualEngine />
       <PedigreeStrip />
       <ServicesOverview />
+      <ImageBand />
       <Capabilities />
       <ByTheNumbers />
       <Presence />

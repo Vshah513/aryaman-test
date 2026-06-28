@@ -11,6 +11,8 @@ type Props = {
   decimals?: number;
   label: string;
   tone?: "ink" | "paper";
+  /** "lg" renders the figure at display scale, for instrument-gauge readouts. */
+  size?: "md" | "lg";
   className?: string;
 };
 
@@ -23,6 +25,7 @@ export function Stat({
   decimals = 0,
   label,
   tone = "ink",
+  size = "md",
   className,
 }: Props) {
   const { ref, inView } = useInView<HTMLDivElement>({ once: true });
@@ -34,7 +37,8 @@ export function Stat({
     <div ref={ref} className={cn("flex flex-col gap-2", className)}>
       <span
         className={cn(
-          "font-display text-h1 font-semibold leading-none tabular-nums",
+          "font-display font-semibold leading-none tabular-nums",
+          size === "lg" ? "text-display" : "text-h1",
           onPaper ? "text-ink-primary" : "text-paper-primary",
         )}
       >

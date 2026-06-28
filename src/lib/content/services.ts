@@ -29,7 +29,7 @@ export const epcVerticals: EpcVertical[] = [
       "Electrical & telecom infrastructure",
       "Grid interconnection works",
     ],
-    image: "/images/towers.svg",
+    image: "/images/photos/substation.jpg",
   },
   {
     id: "water",
@@ -44,7 +44,7 @@ export const epcVerticals: EpcVertical[] = [
       "Wastewater & sewage systems",
       "Efficiency & reuse",
     ],
-    image: "/images/water.svg",
+    image: "/images/photos/water.jpg",
   },
   {
     id: "renewable",
@@ -59,7 +59,7 @@ export const epcVerticals: EpcVertical[] = [
       "Balance-of-plant & evacuation",
       "Decarbonization-focused design",
     ],
-    image: "/images/solar.svg",
+    image: "/images/photos/solar.jpg",
   },
   {
     id: "railway",
@@ -74,7 +74,7 @@ export const epcVerticals: EpcVertical[] = [
       "Allied civil works",
       "Network modernization",
     ],
-    image: "/images/railway.svg",
+    image: "/images/photos/railway.jpg",
   },
   {
     id: "smart",
@@ -89,7 +89,7 @@ export const epcVerticals: EpcVertical[] = [
       "Smart utilities & metering",
       "Command & control integration",
     ],
-    image: "/images/smart.svg",
+    image: "/images/photos/smart.jpg",
   },
   {
     id: "civil",
@@ -104,7 +104,7 @@ export const epcVerticals: EpcVertical[] = [
       "Site development",
       "Structural execution",
     ],
-    image: "/images/civil.svg",
+    image: "/images/photos/civil.jpg",
   },
   {
     id: "oil-gas",
@@ -119,7 +119,7 @@ export const epcVerticals: EpcVertical[] = [
       "Mechanical & piping",
       "Safety-critical execution",
     ],
-    image: "/images/oil-gas.svg",
+    image: "/images/photos/oil-gas.jpg",
   },
   {
     id: "international",
@@ -134,6 +134,6 @@ export const epcVerticals: EpcVertical[] = [
       "Capacity-aware execution",
       "Partnership-led models",
     ],
-    image: "/images/international.svg",
+    image: "/images/photos/international.jpg",
   },
 ];

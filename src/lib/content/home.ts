@@ -7,6 +7,37 @@
 /** Career history of leadership & advisory team — NOT partnerships/endorsements. */
 export const pedigreeOrgs = ["PGCIL", "NTPC", "Adani", "KEC", "TATA", "NALCO", "Hindalco"];
 
+/**
+ * Graded infrastructure photography (one consistent duotone). Atmospheric /
+ * illustrative — NOT RenovaTerra projects. Sourced from Wikimedia Commons;
+ * see public/images/photos/CREDITS.md for per-file license + author.
+ */
+export const homeImages = {
+  hero: "/images/photos/hero-towers.jpg",
+  engineEpc: "/images/photos/transmission.jpg",
+  engineAluminium: "/images/photos/aluminium-works.jpg",
+  band: "/images/photos/molten.jpg",
+  capabilities: "/images/photos/controlroom.jpg",
+  ctaClient: "/images/photos/dam.jpg",
+} as const;
+
+/** Generic, sector-descriptive alt text — never implies ownership/track record. */
+export const homeImageAlt = {
+  hero: "High-voltage transmission towers silhouetted against a dusk sky.",
+  engineEpc: "Overhead high-voltage transmission line crossing open landscape.",
+  engineAluminium: "Aerial view of a large modern aluminium works.",
+  band: "Molten metal glowing during a furnace tap.",
+  capabilities: "Operators monitoring a power-plant control room.",
+  ctaClient: "A concrete hydroelectric dam.",
+} as const;
+
+/**
+ * Combined leadership/advisory experience, in years — shown as an instrument
+ * gauge in "By the numbers".
+ * PLACEHOLDER: confirm the real combined figure with the team before launch.
+ */
+export const leadershipYears = 150;
+
 export const capabilities = [
   {
     index: "01",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
+import { Button } from "@/components/ui/Button";
 import { site, quickLinks, services, legalLinks } from "@/lib/site";
 
 function LinkedInIcon() {
@@ -13,15 +14,12 @@ function LinkedInIcon() {
 
 function FooterColumn({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3.5">
       <h3 className="label text-paper-secondary">{title}</h3>
       <ul className="flex flex-col gap-2.5">
         {items.map((item) => (
           <li key={item.href}>
-            <Link
-              href={item.href}
-              className="text-[0.95rem] text-paper-primary/80 transition-colors hover:text-red"
-            >
+            <Link href={item.href} className="text-[0.95rem] text-paper-primary/80 transition-colors hover:text-red">
               {item.label}
             </Link>
           </li>
@@ -31,92 +29,101 @@ function FooterColumn({ title, items }: { title: string; items: { label: string;
   );
 }
 
+/** Company nav (Home lives in the header logo). */
+const companyLinks = quickLinks.slice(1);
+
 export function Footer() {
   return (
     <footer className="relative bg-ink text-paper-primary">
-      {/* Registrations row */}
-      <div className="border-b border-steel-dark/60">
-        <Container className="flex flex-wrap items-center gap-x-8 gap-y-3 py-5">
-          <span className="label text-paper-secondary">Recognitions</span>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {site.registrations.map((reg) => (
-              <span key={reg} className="flex items-center gap-2 text-[0.9rem] text-paper-primary/90">
-                <span className="h-1.5 w-1.5 rounded-full bg-red" aria-hidden />
-                {reg}
-              </span>
-            ))}
-          </div>
-        </Container>
-      </div>
-
-      {/* Main columns */}
-      <Container className="grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-        <div className="flex flex-col gap-4 lg:col-span-4">
+      {/* Monumental tagline signature + primary CTA */}
+      <Container className="flex flex-col gap-8 border-b border-steel-dark py-16 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5">
           <Logo tone="paper" />
-          <p className="max-w-sm text-[0.95rem] leading-relaxed text-paper-secondary">
-            {site.blurb}
-          </p>
-          <a
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="RenovaTerra on LinkedIn"
-            className="mt-1 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-steel-dark text-paper-primary transition-colors hover:border-red hover:text-red"
-          >
-            <LinkedInIcon />
-          </a>
+          <h2 className="max-w-2xl font-display text-h2 font-semibold leading-tight text-paper-primary">
+            {site.tagline}
+          </h2>
         </div>
+        <Button href="/contact" size="lg" withArrow className="self-start lg:self-auto">
+          Enquire now
+        </Button>
+      </Container>
 
-        <div className="lg:col-span-2">
-          <FooterColumn title="Quick Links" items={quickLinks} />
+      {/* Ranked link matrix + single contact block */}
+      <Container className="grid grid-cols-1 gap-10 border-b border-steel-dark py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-3">
+          <FooterColumn title="Company" items={companyLinks} />
         </div>
         <div className="lg:col-span-3">
           <FooterColumn title="EPC Services" items={services.slice(0, 6)} />
         </div>
 
-        <div className="flex flex-col gap-3 lg:col-span-3">
-          <h3 className="label text-paper-secondary">Contact Us</h3>
+        <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-6">
+          <h3 className="label text-paper-secondary">Contact</h3>
           <address className="flex flex-col gap-3 not-italic text-[0.95rem] text-paper-primary/80">
-            <span className="leading-relaxed">{site.headOffice}</span>
+            <span className="max-w-md leading-relaxed">{site.headOffice}</span>
             <span>
-              <span className="text-paper-secondary">Project Offices: </span>
+              <span className="text-paper-secondary">Project offices: </span>
               {site.projectOffices.join(" · ")}
             </span>
-            <a href={site.phoneHref} className="transition-colors hover:text-red">
-              {site.phone}
-            </a>
-            <a href={site.emailHref} className="transition-colors hover:text-red">
-              {site.email}
-            </a>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+              <a href={site.phoneHref} className="transition-colors hover:text-red">
+                {site.phone}
+              </a>
+              <a href={site.emailHref} className="transition-colors hover:text-red">
+                {site.email}
+              </a>
+              <a
+                href={site.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-red"
+              >
+                WhatsApp
+              </a>
+            </div>
           </address>
         </div>
       </Container>
 
-      {/* Tagline signature */}
-      <Container className="border-t border-steel-dark/60 py-8">
-        <p className="font-display text-h3 font-medium text-paper-primary">{site.tagline}</p>
+      {/* Registrations + LinkedIn */}
+      <Container className="flex flex-col gap-4 border-b border-steel-dark py-5 sm:flex-row sm:items-center sm:justify-between">
+        <ul className="-mx-4 flex flex-wrap items-center">
+          {site.registrations.map((reg, i) => (
+            <li
+              key={reg}
+              className={`flex items-center gap-2.5 px-4 py-1 ${i > 0 ? "border-l border-steel-dark" : ""}`}
+            >
+              <span className="h-3 w-px shrink-0 bg-red" aria-hidden />
+              <span className="label text-paper-primary/90">{reg}</span>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="RenovaTerra on LinkedIn"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-steel-dark text-paper-primary transition-colors hover:border-red hover:text-red"
+        >
+          <LinkedInIcon />
+        </a>
       </Container>
 
-      {/* Legal row — extra bottom padding on mobile to clear the action bar */}
-      <div className="border-t border-steel-dark/60">
-        <Container className="flex flex-col gap-3 py-5 pb-20 sm:flex-row sm:items-center sm:justify-between lg:pb-5">
-          <p className="text-[0.85rem] text-paper-secondary">
-            © {site.copyrightYear ?? 2025} {site.legalName}. All Rights Reserved.
-          </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {legalLinks.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-[0.85rem] text-paper-secondary transition-colors hover:text-red"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </div>
+      {/* Quiet legal baseline */}
+      <Container className="flex flex-col gap-3 py-5 pb-24 sm:flex-row sm:items-center sm:justify-between lg:pb-5">
+        <p className="text-[0.85rem] text-paper-secondary">
+          © {site.copyrightYear ?? 2025} {site.legalName}. All Rights Reserved.
+        </p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {legalLinks.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="text-[0.85rem] text-paper-secondary transition-colors hover:text-red">
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Container>
     </footer>
   );
 }
