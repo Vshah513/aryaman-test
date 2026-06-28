@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <defs>
+    <linearGradient id="csky" x1="0" y1="0" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9aa6b4"/><stop offset="1" stop-color="#d6dce2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#csky)"/>
+  <rect y="640" width="1200" height="160" fill="#3a3f47"/>
+  <g fill="#1b212b">
+    <rect x="160" y="300" width="360" height="340"/>
+  </g>
+  <g stroke="#cdd4dc" stroke-width="3" opacity="0.6">
+    <path d="M160 380H520M160 460H520M160 540H520M280 300V640M400 300V640"/>
+  </g>
+  <g stroke="#11161e" stroke-width="6" fill="none">
+    <path d="M620 640V200M620 200H980M980 200V260M760 200V320"/>
+    <path d="M880 120L880 200M820 120H940"/>
+    <path d="M880 120L760 320"/>
+  </g>
+  <rect x="600" y="600" width="60" height="40" fill="#11161e"/>
+</svg>

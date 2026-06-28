@@ -3,6 +3,8 @@
  * Content lives in code (no CMS) — edit here, not in component markup.
  */
 
+import { epcVerticals, type EpcVertical } from "./content/services";
+
 export const site = {
   name: "RenovaTerra",
   legalName: "RenovaTerra Engineers Pvt. Ltd.",
@@ -43,55 +45,11 @@ export const nav: NavItem[] = [
 ];
 
 /**
- * EPC verticals (all 8, confirmed for the home grid). Each carries a one-line
- * blurb reused by the Phase 3 Services page. Blurbs are drafted capability
- * statements from the brief — fact-check before launch. Footer reads only
- * label/href, so the extra field is harmless there.
+ * EPC verticals — single source in content/services.ts (full data: description,
+ * capabilities, image). Footer + Home's ServicesOverview read only label/href/blurb.
  */
-export type Service = NavItem & { blurb: string };
-
-export const services: Service[] = [
-  {
-    label: "Power (Transmission & Substations)",
-    href: "/epc-services#power",
-    blurb: "HV transmission lines, substations, and electrical & telecom infrastructure.",
-  },
-  {
-    label: "Water & Wastewater Management",
-    href: "/epc-services#water",
-    blurb: "Water infrastructure engineered for access, quality, and efficiency.",
-  },
-  {
-    label: "Renewable Energy",
-    href: "/epc-services#renewable",
-    blurb: "Solar, hybrid, and emerging clean-power systems for decarbonized supply.",
-  },
-  {
-    label: "Railway Infrastructure",
-    href: "/epc-services#railway",
-    blurb: "Electrification and allied works to modernize India's rail network.",
-  },
-  {
-    label: "Smart Infrastructure",
-    href: "/epc-services#smart",
-    blurb: "Digital transformation of urban systems — surveillance, traffic, utilities.",
-  },
-  {
-    label: "Civil & Industrial",
-    href: "/epc-services#civil",
-    blurb: "Civil and industrial construction across the infrastructure spectrum.",
-  },
-  {
-    label: "Oil & Gas",
-    href: "/epc-services#oil-gas",
-    blurb: "Engineering and construction for oil & gas infrastructure.",
-  },
-  {
-    label: "International EPC",
-    href: "/epc-services#international",
-    blurb: "Delivery in emerging regions, tailored to local socio-economic context.",
-  },
-];
+export type Service = EpcVertical;
+export const services: Service[] = epcVerticals;
 
 export const quickLinks: NavItem[] = [
   { label: "Home", href: "/" },

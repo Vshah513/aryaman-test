@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <defs>
+    <linearGradient id="osky" x1="0" y1="0" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3a4250"/><stop offset="0.6" stop-color="#7c6a58"/><stop offset="1" stop-color="#caa472"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#osky)"/>
+  <rect y="560" width="1200" height="240" fill="#2c2620"/>
+  <g fill="#161a1f" stroke="#0c0f13" stroke-width="3">
+    <rect x="140" y="420" width="220" height="140" rx="6"/>
+    <rect x="420" y="380" width="240" height="180" rx="8"/>
+  </g>
+  <g stroke="#dcae7a" stroke-width="2" opacity="0.5">
+    <path d="M150 460H350M150 500H350M430 430H650M430 480H650"/>
+  </g>
+  <g stroke="#0c0f13" stroke-width="6" fill="none">
+    <path d="M760 560V300M720 300H800M760 300L740 220H780L760 300M760 220V180"/>
+    <path d="M860 560V340M820 340H1040M1040 340V560M900 340V560M980 340V560"/>
+  </g>
+  <g stroke="#0c0f13" stroke-width="8">
+    <path d="M120 600H1080"/>
+  </g>
+</svg>

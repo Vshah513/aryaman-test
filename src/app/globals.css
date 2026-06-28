@@ -195,3 +195,21 @@
     transform: translateY(-10px);
   }
 }
+
+/* ---- Radix Accordion open/close (height driven by Radix CSS var) ---- */
+@keyframes rt-accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes rt-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
